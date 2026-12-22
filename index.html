@@ -46,7 +46,7 @@ a.b{text-decoration:none}.b.p{background:var(--cereza);border-color:var(--cereza
 #v-inicio .b{background:var(--champ);border-color:var(--champ);color:var(--ink)}
 #v-inicio header{text-align:center;padding:16px 16px 14px;flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
 #v-inicio header .it{line-height:1.3;font-size:26px;font-size:clamp(24px,min(7.4vw,3.9vh),42px);color:var(--vino)}
-#v-inicio .so{flex:999 1 auto;max-height:760px}#v-inicio .so::before{display:none}
+#v-inicio .so{flex:999 1 auto;max-height:1240px}#v-inicio .so::before{display:none}
 #v-inicio .ca{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:26px 22px calc(var(--v) + 10px)}
 #v-inicio h1{font-size:52px;font-size:min(16.5vw,8.6vh,84px);line-height:1.08;color:var(--vino)}
 #v-inicio .ca .it{line-height:1.45;color:var(--cereza);font-size:22px;font-size:clamp(20px,min(5.8vw,3.2vh),28px);margin:14px 0}
@@ -68,7 +68,7 @@ a.b{text-decoration:none}.b.p{background:var(--cereza);border-color:var(--cereza
 #cuenta{display:flex;gap:28px;margin-bottom:22px}#cuenta b{display:block;font:400 40px/1 Lora,Georgia,serif;color:var(--champ)}
 #seguir{margin-top:10px;border-color:var(--rosa);color:var(--crema);font-weight:400}
 .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(min-width:620px){.g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:800px){.g{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .e{--c:var(--rosa);--t:var(--ink);position:relative;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(40,0,12,.07)),var(--c);color:var(--t);border-radius:4px;padding:98px 10px 12px;text-align:center;display:flex;flex-direction:column;justify-content:space-between;min-height:212px;box-shadow:0 2px 0 rgba(90,15,36,.14),0 5px 10px rgba(90,15,36,.14);overflow:hidden}
 .e>.fl{position:absolute;top:0;left:0;width:100%;height:90px}
 .e>.se{position:absolute;width:44px;height:46px;left:calc(50% - 22px);top:49px}
@@ -132,6 +132,19 @@ textarea{width:100%;min-height:92px;font:17px/1.4 ui-monospace,Menlo,monospace;c
 #dx{font-size:20px;font-size:clamp(19px,min(5.8vw,3.1vh),27px)}
 #lf{font-size:50px;font-size:clamp(38px,min(12.6vw,8vh),72px);line-height:1.2}#lt{font-size:18px;font-size:clamp(17px,2.5vh,21px);margin-top:1.3em}
 @media(max-height:640px){#dt{font-size:29px}#dx{font-size:18px}#v-desafio .ca,#v-listo .ca{padding:20px 22px calc(var(--v) + 6px)}#lf{font-size:36px}.no{margin-top:10px!important}}
+/* celulares que muestran la página achicada, y tabletas: todo más grande */
+@media(min-width:540px) and (max-width:1100px) and (min-height:900px) and (max-aspect-ratio:2/3){
+body{font-size:22px}.w{width:min(100% - 56px,800px)}.ca{width:min(100% - 72px,760px)}.po>div>*{max-width:700px}
+.b,.po .par .b{font-size:23px;min-height:80px}.po .b+.b,.po .par{margin-top:16px}.po .par .b+.b{margin:0}.po .par{gap:16px}.po>div{padding:68px 36px 36px}
+.po>svg.s{width:120px;height:126px;left:calc(50% - 60px);top:calc(var(--v) - 69px)}.ca,.po{--v:120px}
+.vo,.l,#fav,.no,#dn,#dh,summary,.pie,.tb button{font-size:22px}
+#v-inicio header .it{font-size:min(7.4vw,58px)}#v-inicio h1{font-size:min(16.5vw,130px);line-height:1.1}#v-inicio .ca .it{font-size:min(6.2vw,46px);margin:28px 0}#v-inicio .ca p:last-child{font-size:min(3.7vw,28px)}#v-inicio header{padding:32px 20px 24px}
+#dt{font-size:min(9.6vw,72px)}#dx{font-size:min(5.4vw,40px)}#lf{font-size:min(12.6vw,94px)}#lt{font-size:min(4.4vw,32px)}#lg{font-size:min(7vw,50px)}
+.top h1{font-size:min(14vw,100px)}.top .it{font-size:34px}#cuenta b{font-size:62px}#cuenta{gap:44px}.sec h2{font-size:44px}.hd h1{font-size:min(9vw,66px)}
+.g{gap:22px}.e{padding:154px 16px 20px;min-height:330px}.e>.fl{height:140px}.e>.se{width:70px;height:74px;left:calc(50% - 35px);top:76px}.e h3{font-size:min(6vw,44px)}.e span{font-size:22px}
+.m{padding:126px 14px 18px;min-height:226px}.m>.fl{height:112px}.m>.se{width:58px;height:62px;left:calc(50% - 29px);top:58px}.m h3{font-size:30px}.m .ma{font-size:36px}.m.o{padding-top:22px}
+.ro{min-height:84px}.ro small{font-size:21px}.ro b{font-size:36px}#av{font-size:22px}
+}
 </style>
 <main id="v-desafio" class="st" hidden><header><button class="vo" id="atras">‹ Volver</button><button id="fav"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#llama"/></svg><span>Favorito</span></button></header>
 <div class="so"><div class="ca" id="carta"><p id="dn"></p><h1 tabindex="-1" id="dt"></h1><p id="dx"></p><p id="dh"></p></div>
