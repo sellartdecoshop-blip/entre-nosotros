@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Panel de desafíos</title>
+<meta name="claude:search" content="Panel de Sellart para administrar Entre Nosotros desde el celular: editar, ocultar y agregar desafíos y capítulos, cambiar textos y colores, crear ediciones nuevas y generar el código QR de cada una. Formulario en crema y borgoña. Editor de contenidos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Mulish:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fcf4e8;color:#43101c;font:16px/1.5 Mulish,"Avenir Next",sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,summary b{font-family:Marcellus,serif;font-weight:400;line-height:1.15;margin:0}p{margin:0}
+.w{width:min(100% - 32px,680px);margin:auto}[hidden]{display:none!important}
+header{background:#5a0f24;color:#fcf4e8;padding:26px 0}h1{font-size:36px}h2{font-size:26px;margin-bottom:12px}
+header label{margin-top:16px}section{padding:26px 0 4px}
+label{display:block;font-size:15px;font-weight:700;margin-bottom:12px}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;min-height:48px;margin-top:4px;font:16px/1.4 Mulish,sans-serif;color:#43101c;background:#fffdf9;border:1.5px solid #cf9da1;border-radius:4px;padding:10px 12px}
+textarea{min-height:92px;resize:vertical}input[type=color]{padding:4px!important}
+button,a.b{display:block;width:100%;min-height:50px;padding:12px 16px;font:700 16px/1.25 Mulish,sans-serif;text-align:center;border:1.5px solid #5a0f24;border-radius:4px;background:none;color:#5a0f24;cursor:pointer;text-decoration:none;margin-top:10px}
+.p{background:#b3152f!important;border-color:#b3152f!important;color:#fff8ee!important}
+:focus-visible{outline:3px solid #b3152f;outline-offset:2px}
+details{border-top:1px solid #cf9da1}details:last-of-type{border-bottom:1px solid #cf9da1}
+summary{padding:15px 0;cursor:pointer;min-height:52px}summary b{font-size:21px}summary span{display:block;font-size:15px}
+.in{padding-bottom:20px}.d{background:#f6dfdc;border-radius:4px;padding:16px 14px 6px;margin-top:12px}.d.off{background:#eee4d8}
+.ch{display:flex;align-items:center;min-height:44px;font-weight:400}.ch input{width:24px;height:24px;margin:0 10px 0 0;accent-color:#b3152f;flex:none}
+.co{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+#lt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}#lt>div{background:#fffdf9;border:1px solid #cf9da1;border-radius:4px;padding:10px;text-align:center}#lt svg{display:block;width:100%;height:auto}#lt button{min-height:44px;padding:8px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#5a0f24;color:#fcf4e8;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}#bar .w{display:flex;align-items:center;justify-content:space-between}#bar p{padding-right:14px;line-height:1.3}#bar button{width:auto;margin:0;flex:none}
+ol{padding-left:22px;margin:0 0 6px}li{margin-bottom:8px}#pub{background:#ecc9c8;margin-top:26px;padding:24px 0}#av{color:#9c0f27;font-weight:700;margin-top:10px}
+</style></head><body>
+<header><div class="w"><h1>Panel de desafíos</h1><p>Entre Nosotros, de Sellart</p><label for="ed">Edición<select id="ed"></select></label><button id="nueva" style="color:#fcf4e8;border-color:#ecc9c8">Crear una edición nueva</button>
+<div id="fn" hidden style="margin-top:16px"><label for="nn">Nombre de la edición nueva<input id="nn" maxlength="50" placeholder="Por ejemplo: Aniversario"></label><button class="p" id="crear">Crear edición</button></div></div></header>
+<div class="w">
+<section><h2>Capítulos y desafíos</h2><div id="caps"></div><button id="ncap">Agregar un capítulo</button></section>
+<section><h2>Textos y colores</h2><details><summary><b>Bienvenida y final</b></summary><div class="in" id="tx"></div></details><details><summary><b>Frases de cierre</b></summary><div class="in"><label for="ci">Una frase por renglón<textarea id="ci" rows="9"></textarea></label></div></details><details><summary><b>Colores</b></summary><div class="in"><div class="co" id="co"></div><p>El fondo y los botones llevan letras claras: elegí tonos oscuros. El sobre y el detalle llevan letras oscuras: elegí tonos claros.</p></div></details></section>
+<section><h2>Tarjetas con QR</h2><p id="tn">Cada tarjeta lleva un QR distinto. Los dos celulares que escaneen la misma van a tener el mismo progreso.</p><p id="tf" hidden style="margin-top:10px;font-weight:700;color:#9c0f27"></p><div id="tj" hidden><label for="web" style="margin-top:16px">Enlace de la web publicada<input id="web" type="url" inputmode="url"></label><label for="cu">¿Cuántas tarjetas nuevas?<input id="cu" type="number" inputmode="numeric" min="1" max="200" value="10"></label><button class="p" id="cr">Crear tarjetas</button><div id="hojas"></div><div id="lt"></div></div></section>
+</div>
+<div id="pub" hidden tabindex="-1"><div class="w"><h2>Publicar los cambios</h2><p id="err"></p><div id="ok"><ol><li id="p1"></li><li>Abrí GitHub y elegí ese archivo.</li><li>Tocá el botón verde «Commit changes». En unos minutos se ve en todos los celulares.</li></ol><button class="p" id="baj">Descargar el archivo</button><a class="b" id="gh" target="_blank" rel="noopener" hidden>Abrir GitHub</a><button id="cop">Copiar el contenido</button></div><p id="av" role="status"></p><button id="desc">Descartar mis cambios</button></div></div>
+<div id="bar"><div class="w"><p id="est" role="status">Abriendo…</p><button class="p" id="g">Publicar</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const LS={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const suelta=self===top,K='entre-panel:';
+const gh=location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i),repo=gh&&`${gh[1]}/${location.pathname.split('/')[1]||gh[0]}`;
+const TX=[['nombre','Nombre'],['capsula','Cápsula'],['principal','Frase principal'],['frase','Frase de colección'],['bienvenida','Texto de bienvenida'],['final','Carta final: título'],['finalTexto','Carta final: texto ({n} es la cantidad de desafíos)'],['finalFirma','Carta final: firma']];
+const CO=[['vino','Fondo','#5a0f24'],['cereza','Botones y lacre','#b3152f'],['rosa','Sobre','#ecc9c8'],['champ','Detalle','#ecd9b6']];
+let ed='para-dos',P=null,pub='',lista=['para-dos'];
+const txt=()=>JSON.stringify(P,null,1).replace(/\{\s+("id": \d+,)\s+("titulo": .*,)\s+("consigna": .*,)\s+("activo": \w+)\s+\}/g,'{$1 $2 $3 $4}')+'\n';
+const dist=()=>JSON.stringify(P)!==pub;
+const arch=()=>`edicion-${ed}.json`;
+function est(){LS.s(K+ed,dist()?JSON.stringify(P):null);$('est').textContent=dist()?'Tenés cambios sin publicar':'Todo publicado';$('g').disabled=!dist();$('g').style.opacity=dist()?1:.5;if(!dist())$('pub').hidden=true}
+const cuenta=c=>{const n=c.desafios.filter(d=>d.activo).length;return`${n===1?'1 desafío visible':n+' desafíos visibles'}${c.activo?'':' · capítulo oculto'}`};
+function capitulos(ab){
+  $('caps').innerHTML=P.capitulos.map((c,i)=>`<details data-c="${i}" ${ab===i?'open':''}><summary><b>${esc(c.nombre)||'Capítulo sin nombre'}</b><span>${cuenta(c)}</span></summary><div class="in"><label>Nombre del capítulo<input id="c${c.id}" data-k="nombre" value="${esc(c.nombre)}"></label><label class="ch"><input type="checkbox" id="ca${c.id}" data-k="activo" ${c.activo?'checked':''}>Mostrar este capítulo</label>${c.desafios.map((d,j)=>`<div class="d ${d.activo?'':'off'}" data-j="${j}"><label>Título<input id="t${d.id}" data-k="titulo" value="${esc(d.titulo)}"></label><label>Consigna<textarea id="q${d.id}" data-k="consigna">${esc(d.consigna)}</textarea></label><label class="ch"><input type="checkbox" id="a${d.id}" data-k="activo" ${d.activo?'checked':''}>Mostrar este desafío</label></div>`).join('')}<button data-mas="${i}">Agregar un desafío</button></div></details>`).join('');
+}
+function todo(){
+  capitulos();$('tx').innerHTML=TX.map(([k,t])=>`<label>${t}<textarea id="x${k}" data-x="${k}" rows="2" style="min-height:52px">${esc(P.textos[k])}</textarea></label>`).join('');
+  $('ci').value=P.cierres.join('\n');P.colores=P.colores||{};
+  $('co').innerHTML=CO.map(([k,t,v])=>`<label>${t}<input type="color" id="k${k}" data-o="${k}" value="${esc(P.colores[k]||v)}"></label>`).join('');
+  $('pub').hidden=true;$('av').textContent='';est();qr();
+}
+function opciones(){$('ed').innerHTML=lista.map(e=>`<option value="${esc(e)}">${esc(e.replace(/-/g,' ').replace(/^./,x=>x.toUpperCase()))}</option>`).join('');$('ed').value=ed}
+async function abrir(e){
+  ed=e;P=null;pub='';let o=null;try{const r=await fetch(`edicion-${e}.json`,{cache:'no-store'});if(r.ok)o=await r.json()}catch(x){}
+  if(o)pub=JSON.stringify(o);const b=LS.g(K+e);
+  try{P=b?JSON.parse(b):o}catch(x){P=o}
+  if(!P){$('est').textContent='No se pudo abrir la edición. Revisá la conexión.';return}
+  opciones();todo();
+}
+// Tarjetas: código al azar de 16 letras y números (sin 0, o, 1, l, i), imposible de adivinar y nunca repetido
+const AB='abcdefghjkmnpqrstuvwxyz23456789';let conectada=false,TJ=[];
+const nuevo=()=>{let t='';while(t.length<16)for(const x of crypto.getRandomValues(new Uint8Array(24)))if(x<248&&t.length<16)t+=AB[x%31];return t};
+function web(){const u=$('web').value.trim().split(/[?#]/)[0].replace(/(index|panel)\.html$/,'');return/^https:\/\/[^\s/]+\.[^\s]+$/.test(u)?u.replace(/\/*$/,'/'):''}
+const enlace=t=>`${web()}?${ed==='para-dos'?'':`edicion=${ed}&`}t=${t}`;
+const cod=t=>{const q=qrcode(0,'M');q.addData(enlace(t));q.make();return q};
+const n3=i=>String(i+1).padStart(3,'0');
+function qr(){
+  TJ=JSON.parse(LS.g(K+'tarjetas:'+ed)||'[]');const f=!conectada?'Todavía falta conectar el guardado en internet. No imprimas tarjetas hasta que este aviso desaparezca.':!pub?'Publicá primero esta edición y después creá sus tarjetas.':!self.qrcode?'No se pudo cargar el generador de QR. Revisá la conexión y volvé a abrir el panel.':'';
+  $('tf').textContent=f;$('tf').hidden=!f;$('tj').hidden=!!f;if(f)return;
+  const ok=web()&&TJ.length;
+  $('hojas').innerHTML=ok?Array.from({length:Math.ceil(TJ.length/12)},(_,h)=>`<button data-h="${h}">Descargar hoja ${h+1}: tarjetas ${n3(h*12)} a ${n3(Math.min(TJ.length,h*12+12)-1)}</button>`).join(''):'';
+  $('lt').innerHTML=ok?TJ.map((t,i)=>`<div>${cod(t).createSvgTag({cellSize:4,margin:16,scalable:true})}<b>Tarjeta ${n3(i)}</b><button data-u="${i}">Descargar</button></div>`).join(''):'';
+}
+function dibujar(x,t,X,Y,L){const q=cod(t),n=q.getModuleCount(),k=Math.floor(L/(n+8)),m=Math.floor((L-k*n)/2);x.fillStyle='#43101c';for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(q.isDark(a,b))x.fillRect(X+m+b*k,Y+m+a*k,k,k)}
+function lienzo(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);return[c,x]}
+$('cr').addEventListener('click',()=>{const c=Math.min(200,Math.max(0,parseInt($('cu').value)||0));if(!c||!web())return $(c?'web':'cu').focus();
+  const s=new Set(TJ);while(s.size<TJ.length+c)s.add(nuevo());LS.s(K+'tarjetas:'+ed,JSON.stringify([...s]));qr()});
+$('hojas').addEventListener('click',e=>{const h=e.target.dataset.h;if(h==null)return;const[c,x]=lienzo(2480,3508);
+  TJ.slice(h*12,h*12+12).forEach((t,i)=>{const X=100+i%3*780,Y=110+(i/3|0)*840;dibujar(x,t,X,Y,720);x.font='44px Mulish,sans-serif';x.textAlign='center';x.fillText('Tarjeta '+n3(h*12+i),X+360,Y+750)});
+  c.toBlob(b=>bajar(b,`tarjetas-${ed}-hoja-${+h+1}.png`))});
+$('lt').addEventListener('click',e=>{const i=e.target.dataset.u;if(i==null)return;const[c,x]=lienzo(1200,1200);dibujar(x,TJ[i],0,0,1200);c.toBlob(b=>bajar(b,`QR-${ed}-${n3(+i)}.png`))});
+function bajar(blob,n){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
+$('caps').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;const D=t.closest('[data-c]'),c=P.capitulos[D.dataset.c],f=t.closest('[data-j]'),o=f?c.desafios[f.dataset.j]:c;
+  o[k]=t.type==='checkbox'?t.checked:t.value;if(f)f.classList.toggle('off',!o.activo);D.querySelector('summary b').textContent=c.nombre||'Capítulo sin nombre';D.querySelector('summary span').textContent=cuenta(c);est()});
+const id=()=>{const m=Math.max(0,...P.capitulos.flatMap(c=>c.desafios.map(d=>d.id)));const n=Math.max(P.proximoId||1,m+1);P.proximoId=n+1;return n};
+const des=()=>({id:id(),titulo:'',consigna:'',activo:true});
+$('caps').addEventListener('click',e=>{const i=e.target.dataset.mas;if(i==null)return;const d=des();P.capitulos[i].desafios.push(d);capitulos(+i);est();$('t'+d.id).focus()});
+$('ncap').addEventListener('click',()=>{const c={id:Math.max(0,...P.capitulos.map(c=>c.id))+1,nombre:'',activo:true,desafios:[des()]};P.capitulos.push(c);capitulos(P.capitulos.length-1);est();$('c'+c.id).focus()});
+$('tx').addEventListener('input',e=>{P.textos[e.target.dataset.x]=e.target.value;est()});
+$('co').addEventListener('input',e=>{P.colores[e.target.dataset.o]=e.target.value;est()});
+$('ci').addEventListener('input',e=>{P.cierres=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);est()});
+$('ed').addEventListener('change',e=>abrir(e.target.value));
+$('nueva').addEventListener('click',()=>{$('fn').hidden=!$('fn').hidden;if(!$('fn').hidden)$('nn').focus()});
+$('crear').addEventListener('click',()=>{
+  const n=$('nn').value.trim(),s=n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  if(!s||!P)return $('nn').focus();
+  if(!lista.includes(s)){const t={...P.textos,nombre:n};lista.push(s);ed=s;pub='';P={edicion:s,proximoId:1,colores:{...P.colores},textos:t,cierres:P.cierres.slice(),capitulos:[]};P.capitulos=[{id:1,nombre:'',activo:true,desafios:[des()]}];LS.s(K+'lista',JSON.stringify(lista));opciones();todo();capitulos(0)}else abrir(s);
+  $('nn').value='';$('fn').hidden=true;
+});
+$('g').addEventListener('click',()=>{
+  const v=P.capitulos.filter(c=>c.activo),m=[];
+  if(v.some(c=>!c.nombre.trim()))m.push('Hay un capítulo sin nombre.');
+  for(const c of v){const k=c.desafios.filter(d=>d.activo&&!(d.titulo.trim()&&d.consigna.trim())).length;if(k)m.push(`En «${c.nombre||'capítulo sin nombre'}» ${k===1?'hay un desafío':`hay ${k} desafíos`} sin título o sin consigna.`)}
+  if(!v.some(c=>c.desafios.some(d=>d.activo)))m.push('Tiene que quedar al menos un desafío visible.');if(!P.cierres.length)m.push('Falta al menos una frase de cierre.');
+  $('err').textContent=m.join(' ')+(m.length?' Completalo u ocultalo y volvé a tocar Publicar.':'');$('ok').hidden=!!m.length;
+  $('p1').textContent=`Descargá el archivo. Tiene que llamarse exactamente ${arch()}: si el celular le agrega un (1), borrá el anterior de Descargas y bajalo de nuevo.`;
+  $('baj').hidden=!suelta;if(!suelta){$('p1').textContent='Esta es una vista previa: los cambios se publican desde el panel de la web definitiva, donde aparecen los botones para descargar el archivo y abrir GitHub.'}$('gh').hidden=!repo;if(repo)$('gh').href=`https://github.com/${repo}/upload/main`;
+  $('pub').hidden=false;$('pub').scrollIntoView();$('pub').focus({preventScroll:true});
+});
+$('baj').addEventListener('click',()=>{bajar(new Blob([txt()],{type:'application/json'}),arch());$('av').textContent='Archivo descargado. Seguí con el paso 2.'});
+$('cop').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt());$('av').textContent=`Copiado. Es el contenido completo de ${arch()}.`}catch(e){$('av').textContent='El celular no dejó copiar. Usá la descarga.'}});
+$('desc').addEventListener('click',e=>{const b=e.target;if(b.dataset.s){delete b.dataset.s;b.textContent='Descartar mis cambios';LS.s(K+ed,null);if(!pub){lista=lista.filter(x=>x!==ed);LS.s(K+'lista',JSON.stringify(lista));ed='para-dos'}abrir(ed)}else{b.dataset.s=1;b.textContent='¿Seguro? Tocá de nuevo para descartar'}});
+$('web').addEventListener('input',()=>{LS.s(K+'web',$('web').value);qr()});
+$('web').value=LS.g(K+'web')||(suelta&&location.protocol==='https:'?location.origin+location.pathname.replace(/[^/]*$/,''):'');
+try{lista=[...new Set([...lista,...JSON.parse(LS.g(K+'lista')||'[]')])]}catch(e){}
+fetch('conexion.json',{cache:'no-store'}).then(r=>r.json()).then(x=>{conectada=/^https?:/.test(x.base);if(P)qr()}).catch(()=>{});
+abrir(ed);
+if(repo)fetch(`https://api.github.com/repos/${repo}/contents/`).then(r=>r.ok?r.json():[]).then(f=>{for(const x of f){const m=x.name.match(/^edicion-([a-z0-9-]+)\.json$/);if(m&&!lista.includes(m[1]))lista.push(m[1])}opciones()}).catch(()=>{});
+}</script></body></html>

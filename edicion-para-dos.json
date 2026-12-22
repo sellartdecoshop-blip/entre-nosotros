@@ -1,0 +1,127 @@
+{
+ "edicion": "para-dos",
+ "proximoId": 61,
+ "colores": {"vino": "#5a0f24", "cereza": "#b3152f", "rosa": "#ecc9c8", "champ": "#ecd9b6"},
+ "textos": {
+  "nombre": "Entre Nosotros",
+  "capsula": "Quererte Bonito",
+  "principal": "Que el mundo espere. Esta noche es nuestra.",
+  "frase": "Pequeños desafíos. Grandes momentos.",
+  "bienvenida": "Este espacio es de ustedes dos. No hay apuro, no hay respuestas correctas. Solamente ganas de compartir.",
+  "final": "Y la historia sigue…",
+  "finalTexto": "Vivieron los {n} desafíos. Gracias por dejarnos ser parte de sus momentos. Lo mejor es todo lo que falta.",
+  "finalFirma": "Con cariño, Sellart"
+ },
+ "cierres": [
+  "Un recuerdo más para guardar",
+  "Esto también es quererse bonito",
+  "La complicidad se construye así",
+  "Todavía quedan muchas historias por vivir",
+  "Qué lindo compartir estos momentos",
+  "Un pequeño desafío, un gran momento"
+ ],
+ "capitulos": [
+  {
+   "id": 1,
+   "nombre": "La complicidad",
+   "activo": true,
+   "desafios": [
+    {"id": 1, "titulo": "Un idioma secreto", "consigna": "Inventen tres palabras que solamente ustedes entiendan y úsenlas durante el día.", "activo": true},
+    {"id": 2, "titulo": "¿Quién soy?", "consigna": "Imítense durante un minuto, por turnos. ¡Sin enojarse por la imitación!", "activo": true},
+    {"id": 3, "titulo": "El desafío de las miradas", "consigna": "Mírense a los ojos durante 30 segundos sin reírse.", "activo": true},
+    {"id": 4, "titulo": "Doblaje romántico", "consigna": "Elijan una escena de una película y pongan sus propias voces.", "activo": true},
+    {"id": 5, "titulo": "Dos verdades y una mentira", "consigna": "Cuenten tres cosas sobre ustedes y descubran cuál es inventada.", "activo": true},
+    {"id": 6, "titulo": "El apodo imposible", "consigna": "Invéntense un apodo nuevo y expliquen su origen.", "activo": true},
+    {"id": 7, "titulo": "La foto más ridícula", "consigna": "Saquen una fotografía intentando hacer la pose más disparatada.", "activo": true},
+    {"id": 8, "titulo": "Adiviná mi elección", "consigna": "Por turnos, elijan en secreto una canción, comida o película. ¡A adivinar!", "activo": true},
+    {"id": 9, "titulo": "El comercial", "consigna": "Por turnos, tienen 30 segundos para venderse como la mejor pareja del mundo.", "activo": true},
+    {"id": 10, "titulo": "Nuestra contraseña", "consigna": "Creen una palabra o gesto para decir «necesito un mimo» sin explicaciones.", "activo": true}
+   ]
+  },
+  {
+   "id": 2,
+   "nombre": "Pequeños gestos",
+   "activo": true,
+   "desafios": [
+    {"id": 11, "titulo": "Una nota escondida", "consigna": "Escriban algo lindo y escóndanlo donde su pareja pueda encontrarlo.", "activo": true},
+    {"id": 12, "titulo": "El mimo elegido", "consigna": "Por turnos, pidan un pequeño gesto de cariño y regálenselo.", "activo": true},
+    {"id": 13, "titulo": "Cinco razones", "consigna": "Mencionen cinco cosas que admiran mutuamente.", "activo": true},
+    {"id": 14, "titulo": "La sorpresa invisible", "consigna": "Hagan algo lindo por su pareja, sin anunciarlo antes.", "activo": true},
+    {"id": 15, "titulo": "Un recuerdo en palabras", "consigna": "Escriban una frase sobre un momento que nunca quisieran olvidar.", "activo": true},
+    {"id": 16, "titulo": "La canción dedicada", "consigna": "Dediquen una canción y expliquen qué representa.", "activo": true},
+    {"id": 17, "titulo": "El desayuno especial", "consigna": "Preparen algo rico para compartir, aunque sea fuera del horario habitual.", "activo": true},
+    {"id": 18, "titulo": "Un abrazo sin apuro", "consigna": "Regálense un abrazo largo, sin mirar el reloj.", "activo": true},
+    {"id": 19, "titulo": "El cumplido inesperado", "consigna": "Díganse algo bonito que quizás nunca se hayan dicho.", "activo": true},
+    {"id": 20, "titulo": "Un día más bonito", "consigna": "Elijan una pequeña acción para hacerle más lindo el día a su pareja.", "activo": true}
+   ]
+  },
+  {
+   "id": 3,
+   "nombre": "Una cita diferente",
+   "activo": true,
+   "desafios": [
+    {"id": 21, "titulo": "Restaurante por una noche", "consigna": "Conviertan su mesa en un restaurante. Una persona recibe y la otra se deja atender.", "activo": true},
+    {"id": 22, "titulo": "Cita a ciegas en casa", "consigna": "Preparen, cada cual por su lado, una sorpresa sencilla.", "activo": true},
+    {"id": 23, "titulo": "El menú de los recuerdos", "consigna": "Preparen una comida que les recuerde algún momento especial.", "activo": true},
+    {"id": 24, "titulo": "Cine con reglas", "consigna": "Elijan una película y preparen una pequeña ceremonia de estreno.", "activo": true},
+    {"id": 25, "titulo": "Picnic improvisado", "consigna": "Armen un picnic con lo que tengan disponible.", "activo": true},
+    {"id": 26, "titulo": "Viaje sin salir", "consigna": "Elijan un país y preparen una noche inspirada en él: música, comida y ambiente.", "activo": true},
+    {"id": 27, "titulo": "La playlist de nuestra noche", "consigna": "Agreguen cinco canciones por persona y descubran qué historia cuentan.", "activo": true},
+    {"id": 28, "titulo": "Cocineros por accidente", "consigna": "Preparen una receta nueva sin haberla practicado antes.", "activo": true},
+    {"id": 29, "titulo": "La cita de los cinco sentidos", "consigna": "Elijan algo para disfrutar con cada uno de los sentidos.", "activo": true},
+    {"id": 30, "titulo": "Noche sin pantallas", "consigna": "Dejen los celulares a un lado y dedíquense un rato exclusivamente a ustedes.", "activo": true}
+   ]
+  },
+  {
+   "id": 4,
+   "nombre": "Volver a descubrirnos",
+   "activo": true,
+   "desafios": [
+    {"id": 31, "titulo": "La primera impresión", "consigna": "Cuenten qué pensaron cuando se conocieron.", "activo": true},
+    {"id": 32, "titulo": "Un momento favorito", "consigna": "Elijan un recuerdo compartido y cuenten por qué lo atesoran.", "activo": true},
+    {"id": 33, "titulo": "La pregunta pendiente", "consigna": "Hagan una pregunta que siempre quisieron hacer y nunca encontraron el momento.", "activo": true},
+    {"id": 34, "titulo": "Un sueño compartido", "consigna": "Cuenten algo que les gustaría vivir.", "activo": true},
+    {"id": 35, "titulo": "Lo que aprendí de vos", "consigna": "Mencionen algo que su pareja les enseñó sin darse cuenta.", "activo": true},
+    {"id": 36, "titulo": "La versión de nosotros", "consigna": "Imaginen cómo serán dentro de diez años y qué les gustaría conservar.", "activo": true},
+    {"id": 37, "titulo": "Un agradecimiento especial", "consigna": "Agradezcan algo que su pareja hace y quizás pasa inadvertido.", "activo": true},
+    {"id": 38, "titulo": "Nuestro primer capítulo", "consigna": "Reconstruyan cómo comenzó su historia.", "activo": true},
+    {"id": 39, "titulo": "Lo que me hace sentir en casa", "consigna": "Cuenten qué significa sentirse en casa cuando están con su pareja.", "activo": true},
+    {"id": 40, "titulo": "Una promesa posible", "consigna": "Hagan una pequeña promesa que puedan cumplir durante el próximo mes.", "activo": true}
+   ]
+  },
+  {
+   "id": 5,
+   "nombre": "Un poquito de picardía",
+   "activo": true,
+   "desafios": [
+    {"id": 41, "titulo": "La mirada cómplice", "consigna": "Dedíquense una mirada que diga mucho sin pronunciar una palabra.", "activo": true},
+    {"id": 42, "titulo": "El beso sorpresa", "consigna": "Elijan el momento para sorprender a su pareja con un beso, si hay ganas de ambas partes.", "activo": true},
+    {"id": 43, "titulo": "Tres deseos pequeños", "consigna": "Mencionen tres cosas románticas que les gustaría compartir.", "activo": true},
+    {"id": 44, "titulo": "La invitación", "consigna": "Inviten a su pareja a una cita utilizando solamente cinco palabras.", "activo": true},
+    {"id": 45, "titulo": "El baile cerquita", "consigna": "Elijan una canción lenta y bailen bien cerquita.", "activo": true},
+    {"id": 46, "titulo": "El mensaje coqueto", "consigna": "Envíense un mensaje de coqueteo como si recién estuvieran intentando conquistarse.", "activo": true},
+    {"id": 47, "titulo": "El poder de los detalles", "consigna": "Elijan un detalle de su pareja que les resulte irresistible y cuéntenselo.", "activo": true},
+    {"id": 48, "titulo": "Una cita con dress code", "consigna": "Elijan cómo vestirse para sorprenderse mutuamente.", "activo": true},
+    {"id": 49, "titulo": "El beso de película", "consigna": "Recreen una escena romántica de una película, a su manera.", "activo": true},
+    {"id": 50, "titulo": "La invitación secreta", "consigna": "Preparen una invitación para una noche especial futura, sin revelar todos los detalles.", "activo": true}
+   ]
+  },
+  {
+   "id": 6,
+   "nombre": "Lo que nos queda por vivir",
+   "activo": true,
+   "desafios": [
+    {"id": 51, "titulo": "El mapa de los sueños", "consigna": "Escriban cinco lugares que quieran conocer.", "activo": true},
+    {"id": 52, "titulo": "La aventura pendiente", "consigna": "Elijan algo que nunca hayan hecho y pónganle fecha tentativa.", "activo": true},
+    {"id": 53, "titulo": "Una tradición nuestra", "consigna": "Inventen una pequeña tradición para repetir todos los meses.", "activo": true},
+    {"id": 54, "titulo": "La cápsula del tiempo", "consigna": "Escriban una carta para abrir dentro de un año.", "activo": true},
+    {"id": 55, "titulo": "El plan sorpresa", "consigna": "Propongan una actividad que su pareja no se espere.", "activo": true},
+    {"id": 56, "titulo": "Nuestra lista de 10", "consigna": "Armen una lista de diez experiencias que quieran vivir.", "activo": true},
+    {"id": 57, "titulo": "El domingo perfecto", "consigna": "Diseñen cómo sería su día ideal compartido.", "activo": true},
+    {"id": 58, "titulo": "Un proyecto de dos", "consigna": "Imaginen algo que podrían construir, aprender o emprender.", "activo": true},
+    {"id": 59, "titulo": "La próxima primera vez", "consigna": "Elijan una experiencia que todavía no hayan vivido y quieran probar.", "activo": true},
+    {"id": 60, "titulo": "El desafío final", "consigna": "Díganse qué les gustaría seguir construyendo y elijan un primer paso para hacerlo realidad.", "activo": true}
+   ]
+  }
+ ]
+}
